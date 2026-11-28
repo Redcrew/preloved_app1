@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../api.dart';
 import '../models.dart';
 import '../theme.dart';
+import '../unread_controller.dart';
 import 'listing_detail_screen.dart';
 
 /// Full-screen chat (used on phones / narrow windows).
@@ -78,6 +79,7 @@ class _ChatPaneState extends State<ChatPane> {
       if (changed) {
         _lastCount = t.messages.length;
         _scrollToEnd();
+        UnreadController.refresh();
       }
     } on ApiException catch (e) {
       if (mounted && _thread == null) setState(() => _error = e.message);

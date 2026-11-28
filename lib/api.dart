@@ -221,4 +221,18 @@ class Api {
     }
     return (data as Map)['url'].toString();
   }
+
+  // ---------- Notifications ----------
+  static Future<int> getUnreadCount() async {
+    final d = await _send('GET', '/messages/unread-count') as Map;
+    return (d['count'] as num?)?.toInt() ?? 0;
+  }
+
+  static Future<void> registerDevice(String token, String platform) async {
+    await _send('POST', '/devices', body: {'token': token, 'platform': platform});
+  }
+
+  static Future<void> unregisterDevice(String token) async {
+    await _send('POST', '/devices/remove', body: {'token': token});
+  }
 }

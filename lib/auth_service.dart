@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'api.dart';
+import 'push_service.dart';
 
 /// Everything about signing in goes through Firebase Authentication.
 class AuthService {
@@ -52,6 +53,7 @@ class AuthService {
   }
 
   static Future<void> signOut() async {
+    await PushService.removeToken(); // this phone stops getting this account's messages
     Api.currentUser = null;
     await _auth.signOut();
   }

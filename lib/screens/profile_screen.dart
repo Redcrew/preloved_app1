@@ -4,6 +4,7 @@ import '../api.dart';
 import '../auth_service.dart';
 import '../theme.dart';
 import '../theme_controller.dart';
+import '../widgets/notifications_card.dart';
 import 'help_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -204,6 +205,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: 16),
+
+              const NotificationsCard(),
               const SizedBox(height: 16),
 
               // ---------- Appearance ----------

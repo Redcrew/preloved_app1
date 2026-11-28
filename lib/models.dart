@@ -158,6 +158,7 @@ class Conversation {
   final String otherName;
   final String lastMessage;
   final DateTime? lastAt;
+  final bool unread;
 
   Conversation({
     required this.id,
@@ -167,6 +168,7 @@ class Conversation {
     required this.otherName,
     required this.lastMessage,
     required this.lastAt,
+    this.unread = false,
   });
 
   factory Conversation.fromJson(Map<String, dynamic> j) => Conversation(
@@ -177,6 +179,7 @@ class Conversation {
         otherName: (j['otherName'] ?? '').toString(),
         lastMessage: (j['lastMessage'] ?? '').toString(),
         lastAt: DateTime.tryParse((j['lastAt'] ?? '').toString())?.toLocal(),
+        unread: j['unread'] == true,
       );
 }
 

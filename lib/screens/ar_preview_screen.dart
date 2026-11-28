@@ -27,12 +27,10 @@ class _ArPreviewScreenState extends State<ArPreviewScreen> {
   String get _url {
     final l = widget.listing;
     final cat = catFor(l.category);
-    final person = _withPerson ? '&p=1' : '';
-    return '$apiBaseUrl/ar/model.glb'
-        '?l=${l.lengthCm!.toStringAsFixed(1)}'
-        '&w=${l.widthCm!.toStringAsFixed(1)}'
-        '&h=${l.heightCm!.toStringAsFixed(1)}'
-        '&c=${_hex(cat.color)}$person';
+    String n(double v) => v.toStringAsFixed(1);
+    final person = _withPerson ? '-p' : '';
+    // A clean address that ends in .glb: Google's AR screen is picky about extra parts.
+    return '$apiBaseUrl/ar/m/${n(l.lengthCm!)}x${n(l.widthCm!)}x${n(l.heightCm!)}-${_hex(cat.color)}$person.glb';
   }
 
   String _cm(double v) => v == v.roundToDouble() ? '${v.round()} cm' : '${v.toStringAsFixed(1)} cm';
@@ -116,7 +114,9 @@ class _ArPreviewScreenState extends State<ArPreviewScreen> {
                   onChanged: (v) => setState(() => _withPerson = v),
                   title: const Text('Compare with a person (1.7 m)',
                       style: TextStyle(fontWeight: FontWeight.w600)),
-                  subtitle: const Text('Shows a grey person-sized block beside the item.'),
+                  subtitle: Text(_withPerson
+                      ? 'AR is off while comparing. Turn this off to use AR.'
+                      : 'Shows a grey person-sized block beside the item.'),
                 ),
               ),
               const SizedBox(height: 12),

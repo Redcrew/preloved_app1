@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../api.dart';
 import '../models.dart';
 import '../theme.dart';
+import '../unread_controller.dart';
 import '../widgets/common.dart';
 import 'chat_screen.dart';
 
@@ -55,6 +56,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
         _items = d;
         _error = null;
       });
+      UnreadController.refresh();
     } on ApiException catch (e) {
       if (mounted && _items == null) setState(() => _error = e.message);
     } catch (_) {
@@ -213,8 +215,19 @@ class _ConversationTile extends StatelessWidget {
                             child: Text(name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontWeight: FontWeight.w700)),
+                                style: TextStyle(
+                                    fontWeight: conversation.unread
+                                        ? FontWeight.w900
+                                        : FontWeight.w700)),
                           ),
+                          if (conversation.unread)
+                            Container(
+                              width: 9,
+                              height: 9,
+                              margin: const EdgeInsets.only(right: 6),
+                              decoration: const BoxDecoration(
+                                  color: kAccent, shape: BoxShape.circle),
+                            ),
                           Text(formatChatTime(conversation.lastAt),
                               style: TextStyle(fontSize: 11.5, color: context.muted)),
                         ],
@@ -230,7 +243,10 @@ class _ConversationTile extends StatelessWidget {
                             : conversation.lastMessage,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13.5),
+                        style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight:
+                                conversation.unread ? FontWeight.w800 : FontWeight.w400),
                       ),
                     ],
                   ),
